@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { authenticate, requireAdmin } from '../auth/middleware';
 import type { Db } from '../db';
 import { badRequest, conflict, notFoundError, parse } from '../errors';
+import { parseId } from '../http/params';
 import { EventRepository, toEventJson } from '../repositories/eventRepository';
 import { BookingRepository } from '../repositories/bookingRepository';
 
@@ -57,14 +58,6 @@ const addSeatsSchema = z.object({
 
 const rupeesToPaise = (rupees: number): number => Math.round(rupees * 100);
 
-function eventId(raw: string): number {
-  const id = Number(raw);
-  if (!Number.isInteger(id) || id <= 0) {
-    throw notFoundError('Event not found');
-  }
-  return id;
-}
-
 export function eventsRouter(db: Db): Router {
   const router = Router();
   const events = new EventRepository(db);
@@ -99,7 +92,7 @@ export function eventsRouter(db: Db): Router {
   });
 
   router.get('/:id', (req, res) => {
-    res.json({ event: toEventJson(load(eventId(req.params.id))) });
+    res.json({ event: toEventJson(load(parseId(req.params.id, 'Event'))) });
   });
 
   router.post('/', authenticate, requireAdmin, (req, res) => {
@@ -124,7 +117,7 @@ export function eventsRouter(db: Db): Router {
   });
 
   router.put('/:id', authenticate, requireAdmin, (req, res) => {
-    const id = eventId(req.params.id);
+    const id = parseId(req.params.id, 'Event');
     const event = load(id);
     const body = parse(updateEventSchema, req.body);
 
@@ -158,14 +151,14 @@ export function eventsRouter(db: Db): Router {
   });
 
   router.delete('/:id', authenticate, requireAdmin, (req, res) => {
-    const id = eventId(req.params.id);
+    const id = parseId(req.params.id, 'Event');
     load(id);
     events.delete(id);
     res.status(204).send();
   });
 
   router.post('/:id/add-seats', authenticate, requireAdmin, (req, res) => {
-    const id = eventId(req.params.id);
+    const id = parseId(req.params.id, 'Event');
     load(id);
     const { seats } = parse(addSeatsSchema, req.body);
     const updated = events.addSeats(id, seats);
