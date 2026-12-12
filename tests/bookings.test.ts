@@ -136,8 +136,8 @@ describe('POST /api/events/:id/book', () => {
 
 describe('GET /api/bookings/me', () => {
   it('returns only the caller bookings, newest first', async () => {
-    const eventA = await createEvent(ctx.app, adminToken, { name: 'A' });
-    const eventB = await createEvent(ctx.app, adminToken, { name: 'B' });
+    const eventA = await createEvent(ctx.app, adminToken, { name: 'Alpha Night' });
+    const eventB = await createEvent(ctx.app, adminToken, { name: 'Beta Night' });
     const me = await registerUser(ctx.app);
     const other = await registerUser(ctx.app);
 
@@ -149,8 +149,8 @@ describe('GET /api/bookings/me', () => {
 
     expect(res.body.bookings).toHaveLength(2);
     expect(res.body.bookings.map((b: { event: { name: string } }) => b.event.name)).toEqual([
-      'B',
-      'A',
+      'Beta Night',
+      'Alpha Night',
     ]);
   });
 
