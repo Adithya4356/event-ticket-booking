@@ -1,0 +1,71 @@
+
+ RUN  v5.1.2 /downloads/event-ticket-booking
+
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > books tickets, stores the total price and reduces the seats available 91ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > requires a signed-in user 18ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects zero tickets with 400 and leaves seats untouched 51ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects a negative count with 400 and leaves seats untouched 17ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects a fractional count with 400 and leaves seats untouched 18ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects a missing count with 400 and leaves seats untouched 27ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects more tickets than are available, with a clear message 18ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > allows booking every remaining seat and then reports the event as sold out 21ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > refuses to book an event that has already started 18ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > 404s for an unknown event 13ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > keeps the price agreed at booking time even if the event price later changes 31ms
+ ✓ tests/bookings.test.ts > GET /api/bookings/me > returns only the caller bookings, newest first 28ms
+ ✓ tests/bookings.test.ts > GET /api/bookings/me > returns an empty list for a user with no bookings 13ms
+ ✓ tests/bookings.test.ts > GET /api/bookings/me > requires a signed-in user 10ms
+ ✓ tests/bookings.test.ts > POST /api/bookings/:id/cancel > cancels the booking and returns the tickets to the event 26ms
+ ✓ tests/bookings.test.ts > POST /api/bookings/:id/cancel > refuses to cancel somebody else booking 23ms
+ ✓ tests/bookings.test.ts > POST /api/bookings/:id/cancel > refuses to cancel the same booking twice and only returns the seats once 26ms
+ ✓ tests/bookings.test.ts > POST /api/bookings/:id/cancel > refuses to cancel once the event has started 19ms
+ ✓ tests/bookings.test.ts > POST /api/bookings/:id/cancel > 404s for an unknown booking and 401s without a token 21ms
+ ✓ tests/bookings.test.ts > persistence > keeps users, events and bookings after the database is reopened 30ms
+ ✓ tests/events.test.ts > POST /api/events > rejects an anonymous caller with 401 77ms
+ ✓ tests/events.test.ts > POST /api/events > rejects a signed-in non-admin with 403 18ms
+ ✓ tests/events.test.ts > POST /api/events > lets an admin create an event and returns it with seat information 15ms
+ ✓ tests/events.test.ts > POST /api/events > rejects a duplicate event code with a clear 409 17ms
+ ✓ tests/events.test.ts > POST /api/events > treats event codes case-insensitively 18ms
+ ✓ tests/events.test.ts > POST /api/events > rejects invalid payloads with 400 and creates nothing 15ms
+ ✓ tests/events.test.ts > GET /api/events > lists only upcoming events, soonest first 17ms
+ ✓ tests/events.test.ts > GET /api/events > returns an event by id and 404s for an unknown one 19ms
+ ✓ tests/events.test.ts > GET /api/events/search > finds events by a partial, case-insensitive name 20ms
+ ✓ tests/events.test.ts > GET /api/events/search > finds events by venue 18ms
+ ✓ tests/events.test.ts > GET /api/events/search > finds events by category 18ms
+ ✓ tests/events.test.ts > GET /api/events/search > filters by a date range 16ms
+ ✓ tests/events.test.ts > GET /api/events/search > filters by a price range 20ms
+ ✓ tests/events.test.ts > GET /api/events/search > combines filters 15ms
+ ✓ tests/events.test.ts > GET /api/events/search > returns an empty list when nothing matches 17ms
+ ✓ tests/events.test.ts > GET /api/events/search > rejects a malformed date with 400 9ms
+ ✓ tests/events.test.ts > PUT /api/events/:id > lets an admin update an event 12ms
+ ✓ tests/events.test.ts > PUT /api/events/:id > rejects renaming to an existing code with 409 13ms
+ ✓ tests/events.test.ts > PUT /api/events/:id > refuses to drop total seats below what is already booked 21ms
+ ✓ tests/events.test.ts > PUT /api/events/:id > 404s for an unknown event 9ms
+ ✓ tests/events.test.ts > DELETE /api/events/:id > lets an admin delete an event 14ms
+ ✓ tests/events.test.ts > DELETE /api/events/:id > rejects a non-admin with 403 14ms
+ ✓ tests/events.test.ts > DELETE /api/events/:id > 404s for an unknown event 10ms
+ ✓ tests/events.test.ts > POST /api/events/:id/add-seats > increases total and available seats 15ms
+ ✓ tests/events.test.ts > POST /api/events/:id/add-seats > rejects zero or negative seats with 400 12ms
+ ✓ tests/events.test.ts > POST /api/events/:id/add-seats > rejects a non-admin with 403 and an unknown event with 404 21ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > creates the account and returns a JWT plus the public user 63ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > stores a password hash, never the raw password 10ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > rejects an email that is already registered with 409 11ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > treats emails case-insensitively when checking for duplicates 10ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > rejects a malformed email with 400 5ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > rejects a password shorter than 8 characters with 400 5ms
+ ✓ tests/auth.test.ts > POST /api/auth/login > returns a JWT for correct credentials 16ms
+ ✓ tests/auth.test.ts > POST /api/auth/login > rejects a wrong password with 401 10ms
+ ✓ tests/auth.test.ts > POST /api/auth/login > rejects an unknown email with the same generic message 5ms
+ ✓ tests/auth.test.ts > GET /api/auth/me > returns the caller described by the bearer token 16ms
+ ✓ tests/auth.test.ts > GET /api/auth/me > rejects a request with no token 4ms
+ ✓ tests/auth.test.ts > GET /api/auth/me > rejects a malformed token 4ms
+ ✓ tests/smoke.test.ts > health > reports the API and database as up 30ms
+
+ Test Files  4 passed (4)
+      Tests  59 passed (59)
+   Start at  18:16:40
+   Duration  2.58s (tests 56%, import 41%, transform 2%, worker 1%)
+
+    Isolate  4 workers spawned · ~101ms startup each (spawn + environment, per file)
+             at least ~302ms faster with isolate: false — reuses workers across files instead of one per file
+

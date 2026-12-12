@@ -1,0 +1,38 @@
+
+ RUN  v5.1.2 /downloads/event-ticket-booking/web
+
+ ✓ src/lib/format.test.ts > formatCurrency > formats whole rupees the Indian way 2ms
+ ✓ src/lib/format.test.ts > formatCurrency > keeps paise when the price has them 0ms
+ ✓ src/lib/format.test.ts > formatDateTime > renders a readable date and time 5ms
+ ✓ src/lib/format.test.ts > startLabel > says Started for a past event 0ms
+ ✓ src/lib/format.test.ts > startLabel > says Today for an event later the same day 0ms
+ ✓ src/lib/format.test.ts > startLabel > says Tomorrow for the next day 0ms
+ ✓ src/lib/format.test.ts > startLabel > counts days for anything further out 0ms
+ ✓ src/lib/booking.test.ts > bookingLimits > allows between one ticket and the seats available 2ms
+ ✓ src/lib/booking.test.ts > bookingLimits > caps one booking at ten tickets even when more seats are free 0ms
+ ✓ src/lib/booking.test.ts > bookingLimits > disables booking when the event is sold out 1ms
+ ✓ src/lib/booking.test.ts > bookingLimits > disables booking once the event has started 0ms
+ ✓ src/lib/booking.test.ts > bookingLimits > disables booking when the start time has passed even if the payload says upcoming 0ms
+ ✓ src/lib/booking.test.ts > clampTickets > keeps a valid count unchanged 0ms
+ ✓ src/lib/booking.test.ts > clampTickets > never goes below the minimum 0ms
+ ✓ src/lib/booking.test.ts > clampTickets > never goes above the maximum 0ms
+ ✓ src/lib/booking.test.ts > clampTickets > rounds fractional input down to a whole ticket 0ms
+ ✓ src/lib/booking.test.ts > clampTickets > returns zero when booking is disabled 0ms
+ ✓ src/lib/booking.test.ts > totalPrice > multiplies the ticket price by the number of tickets 0ms
+ ✓ src/lib/booking.test.ts > totalPrice > keeps paise accurate instead of drifting on floats 0ms
+ ✓ src/lib/filters.test.ts > buildSearchQuery > is empty when no filter is set 2ms
+ ✓ src/lib/filters.test.ts > buildSearchQuery > trims text filters and skips blank ones 0ms
+ ✓ src/lib/filters.test.ts > buildSearchQuery > passes category, price bounds and sort through 0ms
+ ✓ src/lib/filters.test.ts > buildSearchQuery > turns date inputs into the start and end of that local day 1ms
+ ✓ src/lib/filters.test.ts > buildSearchQuery > omits the default sort so the API uses its own ordering 0ms
+ ✓ src/lib/filters.test.ts > activeFilterCount > counts only the filters that are set 0ms
+ ✓ src/lib/filters.test.ts > activeFilterCount > does not count the default sort 0ms
+
+ Test Files  3 passed (3)
+      Tests  26 passed (26)
+   Start at  18:16:43
+   Duration  732ms (import 47%, tests 27%, worker 13%, transform 12%, environment 1%)
+
+    Isolate  3 workers spawned · ~205ms startup each (spawn + environment, per file)
+             at least ~409ms faster with isolate: false — reuses workers across files instead of one per file
+
