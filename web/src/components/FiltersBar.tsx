@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { CATEGORIES, SORT_OPTIONS, type EventFilters, type SortKey } from '../lib/filters';
 import { SearchIcon } from './icons';
 
@@ -9,6 +10,9 @@ interface FiltersBarProps {
 }
 
 export default function FiltersBar({ filters, onChange, activeCount, onReset }: FiltersBarProps) {
+  // On phones the detail filters start collapsed so the first event is visible sooner.
+  const [expanded, setExpanded] = useState(false);
+
   const set = <K extends keyof EventFilters>(key: K, value: EventFilters[K]) =>
     onChange({ ...filters, [key]: value });
 
@@ -27,7 +31,7 @@ export default function FiltersBar({ filters, onChange, activeCount, onReset }: 
         </div>
         <div className="flex items-center gap-2">
           <select
-            className="input sm:w-44"
+            className="input flex-1 sm:w-44 sm:flex-none"
             value={filters.sort}
             onChange={(event) => set('sort', event.target.value as SortKey)}
             aria-label="Sort events"
@@ -40,7 +44,15 @@ export default function FiltersBar({ filters, onChange, activeCount, onReset }: 
           </select>
           <button
             type="button"
-            className="btn-ghost whitespace-nowrap"
+            className="btn-ghost whitespace-nowrap sm:hidden"
+            onClick={() => setExpanded((current) => !current)}
+            aria-expanded={expanded}
+          >
+            Filters{activeCount > 0 ? ` (${activeCount})` : ''}
+          </button>
+          <button
+            type="button"
+            className="btn-ghost hidden whitespace-nowrap sm:inline-flex"
             onClick={onReset}
             disabled={activeCount === 0 && filters.sort === 'date'}
           >
@@ -49,7 +61,11 @@ export default function FiltersBar({ filters, onChange, activeCount, onReset }: 
         </div>
       </div>
 
-      <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      <div
+        className={`mt-3 grid-cols-1 gap-3 sm:grid sm:grid-cols-2 lg:grid-cols-5 ${
+          expanded ? 'grid' : 'hidden'
+        }`}
+      >
         <div>
           <label className="label" htmlFor="filter-venue">
             Venue
@@ -133,6 +149,11 @@ export default function FiltersBar({ filters, onChange, activeCount, onReset }: 
               onChange={(event) => set('maxPrice', event.target.value)}
             />
           </div>
+        </div>
+        <div className="flex justify-end sm:hidden">
+          <button type="button" className="btn-ghost" onClick={onReset}>
+            Reset filters
+          </button>
         </div>
       </div>
     </section>

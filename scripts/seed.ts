@@ -14,7 +14,13 @@ import { BookingRepository } from '../src/repositories/bookingRepository';
 const ADMIN = { email: 'admin@incubyte.test', password: 'Admin@12345' };
 const ATTENDEE = { email: 'adithya@example.com', password: 'Password123' };
 
-const inDays = (days: number) => new Date(Date.now() + days * 86_400_000).toISOString();
+/** Demo events start at believable local times rather than "now plus N days". */
+const at = (days: number, hour: number, minute = 0): string => {
+  const date = new Date();
+  date.setDate(date.getDate() + days);
+  date.setHours(hour, minute, 0, 0);
+  return date.toISOString();
+};
 
 const EVENTS = [
   {
@@ -22,7 +28,7 @@ const EVENTS = [
     name: 'Sunburn Arena Tour',
     venue: 'Nehru Stadium, Bengaluru',
     category: 'concert',
-    startsAt: inDays(12),
+    startsAt: at(12, 19, 30),
     price: 2499,
     totalSeats: 500,
   },
@@ -31,7 +37,7 @@ const EVENTS = [
     name: 'Bengaluru Tech Summit',
     venue: 'Palace Grounds, Bengaluru',
     category: 'conference',
-    startsAt: inDays(25),
+    startsAt: at(25, 9, 30),
     price: 499,
     totalSeats: 1200,
   },
@@ -40,7 +46,7 @@ const EVENTS = [
     name: 'Pro Kabaddi Finals',
     venue: 'Gachibowli Indoor Stadium, Hyderabad',
     category: 'sports',
-    startsAt: inDays(8),
+    startsAt: at(8, 19, 0),
     price: 899,
     totalSeats: 300,
   },
@@ -49,7 +55,7 @@ const EVENTS = [
     name: "Midsummer Night's Dream",
     venue: 'Rangashankara, Bengaluru',
     category: 'theatre',
-    startsAt: inDays(40),
+    startsAt: at(40, 18, 0),
     price: 750,
     totalSeats: 220,
   },
@@ -58,7 +64,7 @@ const EVENTS = [
     name: 'Indie Nights: The Local Train',
     venue: 'Hard Rock Cafe, Hyderabad',
     category: 'concert',
-    startsAt: inDays(18),
+    startsAt: at(18, 20, 0),
     price: 1200,
     totalSeats: 180,
   },
@@ -67,7 +73,7 @@ const EVENTS = [
     name: 'AI Builders Meetup #12',
     venue: 'T-Hub, Hyderabad',
     category: 'conference',
-    startsAt: inDays(5),
+    startsAt: at(5, 18, 30),
     price: 0,
     totalSeats: 150,
   },
@@ -76,7 +82,7 @@ const EVENTS = [
     name: 'CSK Fan Park: Qualifier Night',
     venue: 'Marina Beach Arena, Chennai',
     category: 'sports',
-    startsAt: inDays(30),
+    startsAt: at(30, 19, 30),
     price: 250,
     totalSeats: 40,
   },
@@ -85,7 +91,7 @@ const EVENTS = [
     name: 'Django REST Workshop',
     venue: 'VIT-AP Campus, Amaravati',
     category: 'conference',
-    startsAt: inDays(-3),
+    startsAt: at(-3, 10, 0),
     price: 300,
     totalSeats: 60,
   },
